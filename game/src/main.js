@@ -482,10 +482,14 @@ function applyScene(name) {
     s.inv = { wood: 4, stone: 2, berries: 2, gathered: 28, crafted: 2 };
     p.hasTorch = true;
     addFire(-140, 70);
+    addWall(170, -80);
     p.x = cx; p.y = cy; p.dir = 1;
     p.hp = 42; p.hunger = 38;
     spawnWolf(s.wolves, p, 1, s.t);
     s.wolves[0].x = cx + 64; s.wolves[0].y = cy + 8; s.wolves[0].state = 'lunge'; s.wolves[0].stateT = 0.2;
+    // A second wolf paces the firelight's edge, so the pack reads at a glance.
+    spawnWolf(s.wolves, p, 1, s.t);
+    s.wolves[1].x = cx - 300; s.wolves[1].y = cy - 130; s.wolves[1].state = 'circle'; s.wolves[1].stateT = 1.0;
     p.swing = 0.17;
     p.swingAngle = 0.1;
     p.hurtFlash = 0.2;

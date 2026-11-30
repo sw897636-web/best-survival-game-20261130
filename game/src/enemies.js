@@ -195,11 +195,27 @@ export function drawWolf(ctx, w, t) {
   ctx.beginPath();
   ctx.ellipse(22, -6, 6, 4, 0, 0, Math.PI * 2);
   ctx.fill();
-  // Eyes: pale yellow, the only bright thing on it at night.
+  // Rim light: the campfire catches the top edge of the fur, so the wolf
+  // reads against the night grass even at thumbnail size.
+  ctx.strokeStyle = 'rgba(255, 176, 92, 0.85)';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.ellipse(0, -2, 17, 9, 0, Math.PI * 1.15, Math.PI * 1.85);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(15, -8, 8, Math.PI * 1.1, Math.PI * 1.9);
+  ctx.stroke();
+  // Eyes: pale yellow, the only bright thing on it at night — a soft glow
+  // behind each eye so they catch the dark before the body does.
+  ctx.fillStyle = 'rgba(255, 226, 122, 0.30)';
+  ctx.beginPath();
+  ctx.arc(16, -10, 6, 0, Math.PI * 2);
+  ctx.arc(20, -10, 6, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#ffe27a';
   ctx.beginPath();
-  ctx.arc(16, -10, 2.4, 0, Math.PI * 2);
-  ctx.arc(20, -10, 2.4, 0, Math.PI * 2);
+  ctx.arc(16, -10, 3, 0, Math.PI * 2);
+  ctx.arc(20, -10, 3, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
